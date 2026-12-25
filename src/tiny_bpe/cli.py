@@ -29,6 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
     enc_p = sub.add_parser("encode", help="Encode text to token ids")
     enc_p.add_argument("text", help="Text to encode")
     enc_p.add_argument(
+        "--pieces", action="store_true", help="Show each token as text or raw bytes after the ids"
+    )
+    enc_p.add_argument(
         "--model",
         type=Path,
         default=Path("tokenizer.json"),
@@ -64,10 +67,20 @@ def cmd_train(args: argparse.Namespace) -> int:
     return 0
 
 
+def _format_piece(piece: bytes) -> str:
+    try:
+        return repr(piece.decode("utf-8"))
+    except UnicodeDecodeError:
+        # A token can end in the middle of a UTF-8 character.
+        return repr(piece)
+
+
 def cmd_encode(args: argparse.Namespace) -> int:
     tok = BytePairTokenizer.load(args.model)
     ids = tok.encode(args.text)
     print(" ".join(str(i) for i in ids))
+    if args.pieces:
+        print("pieces:", *(_format_piece(tok.vocab[i]) for i in ids))
     print(f"tokens: {len(ids)}")
     chars = len(args.text)
     ratio = chars / len(ids) if ids else 0.0

@@ -130,6 +130,15 @@ def test_cli_smoke_via_main(tmp_path: Path) -> None:
     assert "tokens:" in lines[1]
     assert "chars-per-token:" in lines[2]
 
+    pieces = subprocess.run(
+        [sys.executable, str(MAIN), "encode", "low é\n", "--pieces", "--model", str(model)],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert pieces.stdout.splitlines()[1] == r"pieces: 'low' ' ' b'\xc3' b'\xa9' '\n'"
+
     dec = subprocess.run(
         [
             sys.executable,
