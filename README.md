@@ -144,10 +144,10 @@ How to fork, install, prove the wiring, and open a small PR: see **[CONTRIBUTING
 Scoped tickets live in [Issues](https://github.com/primeodin/tiny-bpe-tokenizer/issues). **Open (good first issue):**
 
 - [#3](https://github.com/primeodin/tiny-bpe-tokenizer/issues/3) — CLI design review (flags, output shape, ergonomics)
-- [#4](https://github.com/primeodin/tiny-bpe-tokenizer/issues/4) — `encode --pieces` (print readable UTF-8 chunks beside token ids)
 
 **Shipped from Help:**
 
+- [#4](https://github.com/primeodin/tiny-bpe-tokenizer/issues/4) — try `python3 main.py encode "low café" --pieces` to see each token quoted below its id list. Split UTF-8 characters show up as bytes like `b'\xc3'`.
 - [`docs/why-bytes.md`](docs/why-bytes.md) (was #5) — why bytes `0–255`, café / rocket cost demo
 - [`docs/why-token-budget.md`](docs/why-token-budget.md) — words ≠ tokens; verified encode counts + vocab-size table
 
